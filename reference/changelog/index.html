@@ -2509,6 +2509,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Docker
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ui" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3979,6 +3990,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Docker
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ui" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4708,6 +4730,12 @@
 <h4 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Verified credentials are cached for 5 minutes (up to 256 entries), so the Argon2 password check no longer runs on every request. The entry is dropped as soon as the password changes (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+</ul>
+<h4 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">&para;</a></h4>
+<ul>
+<li>The image runs <code>apk upgrade</code> on top of <code>alpine:latest</code>. This fixes a critical zlib vulnerability (CVE-2026-4738) and four high severity openssl vulnerabilities reported by Docker Scout.</li>
+<li>Upgraded <code>golang.org/x/net</code> to <code>v0.62.0</code> (with related <code>golang.org/x</code> modules) in <code>backend</code> and <code>desktop</code>. govulncheck shows our code didn't reach the affected functions.</li>
+<li>The container now runs as the non-root <code>paisa</code> user (UID/GID <code>1000</code>) with working directory <code>/home/paisa</code>, and so do the <code>-hledger</code>, <code>-beancount</code> and <code>-all</code> variants. If an older image created your data directory as root, run <code>sudo chown -R 1000:1000 &lt;data dir&gt;</code> once, or start the container with <code>--user "$(id -u):$(id -g)"</code>.</li>
 </ul>
 <h4 id="ui">UI<a class="headerlink" href="#ui" title="Permanent link">&para;</a></h4>
 <ul>

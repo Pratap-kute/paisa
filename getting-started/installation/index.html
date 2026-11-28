@@ -3565,6 +3565,16 @@ image uses Ledger. Release tags can also include <code>-hledger</code>, <code>-b
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>-w<span class="w"> </span>/documents<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>pratapkute/paisa:latest<span class="w"> </span>paisa<span class="w"> </span>serve<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0
 </span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">The image runs as a non-root user</p>
+<p>From 0.9.5 the container runs as the <code>paisa</code> user (UID/GID <code>1000</code>). The
+mounted data directory must be writable by that user. If an older image
+created your files as root, change their owner once:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span><span class="m">1000</span>:1000<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Documents/paisa"</span>
+</span></code></pre></div>
+<p>If your host user has a different UID, run the container as yourself with
+<code>--user "$(id -u):$(id -g)"</code>.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Back up before upgrading</p>
 <p>Paisa upgrades its SQLite database when needed. Back up the mounted data
