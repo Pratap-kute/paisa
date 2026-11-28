@@ -2464,6 +2464,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#095-2026-11-28-pratap-kute" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.9.5 (2026-11-28) - @Pratap-kute
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.5 (2026-11-28) - @Pratap-kute">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Security
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes-and-reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bug fixes and reliability
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Performance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#094-2026-11-08-pratap-kute" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2648,7 +2709,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#security" class="md-nav__link">
+  <a href="#security_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Security
@@ -2670,7 +2731,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#performance" class="md-nav__link">
+  <a href="#performance_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Performance
@@ -3873,6 +3934,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#095-2026-11-28-pratap-kute" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.9.5 (2026-11-28) - @Pratap-kute
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.5 (2026-11-28) - @Pratap-kute">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Security
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes-and-reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bug fixes and reliability
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Performance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UI
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#094-2026-11-08-pratap-kute" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4057,7 +4179,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#security" class="md-nav__link">
+  <a href="#security_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Security
@@ -4079,7 +4201,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#performance" class="md-nav__link">
+  <a href="#performance_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Performance
@@ -4567,6 +4689,30 @@
 
 
 <h1 id="release-changelog">Release Changelog<a class="headerlink" href="#release-changelog" title="Permanent link">&para;</a></h1>
+<h3 id="095-2026-11-28-pratap-kute">0.9.5 (2026-11-28) - <a href="https://github.com/Pratap-kute">@Pratap-kute</a><a class="headerlink" href="#095-2026-11-28-pratap-kute" title="Permanent link">&para;</a></h3>
+<h4 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Adding or renaming a user without a password is now rejected. Before, such accounts were silently saved with an empty password (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+<li>Gin trusted proxies are disabled, so clients can no longer spoof <code>X-Forwarded-For</code> to get around the IP-based login rate limit (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+</ul>
+<h4 id="bug-fixes-and-reliability">Bug fixes and reliability<a class="headerlink" href="#bug-fixes-and-reliability" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Unexpected beancount stderr (for example a Python traceback or blank lines) no longer crashes the error parser (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+<li>Yahoo <code>null</code> close prices on market holidays and trading halts are skipped instead of being recorded as 0. Negative prices are kept (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+<li>An unknown price provider on one commodity records an error for that commodity instead of stopping the whole sync (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+<li>Price provider cache clearing and autocomplete return 400 Bad Request for an unknown provider instead of crashing (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+<li>The allocation target no longer divides by zero when a total balance is zero (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+<li>Sync always clears the query cache, even when a later step such as fetching prices fails (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+<li>Ledger virtual postings (<code>[Account]</code>, <code>(Account)</code>) are skipped, so they no longer show up as fake accounts in lists and editor autocomplete (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+</ul>
+<h4 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Verified credentials are cached for 5 minutes (up to 256 entries), so the Argon2 password check no longer runs on every request. The entry is dropped as soon as the password changes (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+</ul>
+<h4 id="ui">UI<a class="headerlink" href="#ui" title="Permanent link">&para;</a></h4>
+<ul>
+<li>The expense category breakdown tooltip shows postings again: the 8 largest, with date, payee and amount, plus a "+N more" row. It is no longer clipped by the chart, and the longest bar's value label fits (<a href="https://github.com/Pratap-kute/paisa/pull/31">#31</a>).</li>
+</ul>
 <h3 id="094-2026-11-08-pratap-kute">0.9.4 (2026-11-08) - <a href="https://github.com/Pratap-kute">@Pratap-kute</a><a class="headerlink" href="#094-2026-11-08-pratap-kute" title="Permanent link">&para;</a></h3>
 <h4 id="accounting-and-calculation-fixes">Accounting and calculation fixes<a class="headerlink" href="#accounting-and-calculation-fixes" title="Permanent link">&para;</a></h4>
 <ul>
@@ -4663,7 +4809,7 @@
   the product showcase and documentation.</li>
 </ul>
 <h3 id="091-2026-08-27-pratap-kute">0.9.1 (2026-08-27) - <a href="https://github.com/Pratap-kute">@Pratap-kute</a><a class="headerlink" href="#091-2026-08-27-pratap-kute" title="Permanent link">&para;</a></h3>
-<h4 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h4>
+<h4 id="security_1">Security<a class="headerlink" href="#security_1" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Safer file operations:</strong> Added path-traversal protection to ledger editor
   and sheet endpoints so requests cannot escape their configured directories.</li>
@@ -4694,7 +4840,7 @@
 <li><strong>Resilient synchronization:</strong> Improved model synchronization and save flows
   so partial failures do not silently leave inconsistent state.</li>
 </ul>
-<h4 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h4>
+<h4 id="performance_1">Performance<a class="headerlink" href="#performance_1" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Faster database writes:</strong> Added indexes for postings and prices and replaced
   row-by-row persistence with batch inserts where appropriate.</li>
