@@ -18,6 +18,11 @@
 #### Performance
 - Verified credentials are cached for 5 minutes (up to 256 entries), so the Argon2 password check no longer runs on every request. The entry is dropped as soon as the password changes ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
 
+#### Docker
+- The image runs `apk upgrade` on top of `alpine:latest`. This fixes a critical zlib vulnerability (CVE-2026-4738) and four high severity openssl vulnerabilities reported by Docker Scout.
+- Upgraded `golang.org/x/net` to `v0.62.0` (with related `golang.org/x` modules) in `backend` and `desktop`. govulncheck shows our code didn't reach the affected functions.
+- The container now runs as the non-root `paisa` user (UID/GID `1000`) with working directory `/home/paisa`, and so do the `-hledger`, `-beancount` and `-all` variants. If an older image created your data directory as root, run `sudo chown -R 1000:1000 <data dir>` once, or start the container with `--user "$(id -u):$(id -g)"`.
+
 #### UI
 - The expense category breakdown tooltip shows postings again: the 8 largest, with date, payee and amount, plus a "+N more" row. It is no longer clipped by the chart, and the longest bar's value label fits ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
 
