@@ -16,7 +16,9 @@ async function checkPort(port: number): Promise<boolean> {
 async function waitForPort(
   port: number,
   serverProc: ReturnType<typeof Bun.spawn>,
-  timeout = 120_000,
+  // The test server builds the frontend and the Go backend before it listens.
+  // A cold Go cache (e.g. after go.sum changes in CI) can take several minutes.
+  timeout = Number(process.env.PAISA_E2E_STARTUP_TIMEOUT_MS ?? 600_000),
 ) {
   let isDone = false;
   serverProc.exited.then((code) => {

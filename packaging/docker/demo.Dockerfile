@@ -15,7 +15,7 @@ COPY --from=web /usr/src/paisa/backend/web/static ./web/static
 RUN CGO_ENABLED=1 go build -o /usr/src/paisa/paisa .
 
 FROM alpine:latest
-RUN apk --no-cache add ca-certificates ledger yq
+RUN apk upgrade --no-cache && apk --no-cache add ca-certificates ledger yq
 WORKDIR /root/
 COPY --from=go /usr/src/paisa/paisa /usr/bin/
 RUN paisa init && paisa update && yq -i '.readonly = true' paisa.yaml

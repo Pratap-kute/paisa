@@ -15,8 +15,12 @@ COPY --from=web /usr/src/paisa/backend/web/static ./web/static
 RUN CGO_ENABLED=1 go build -o /usr/src/paisa/paisa .
 
 FROM alpine:latest
-RUN apk --no-cache add ca-certificates ledger tzdata
-WORKDIR /root/
+RUN apk upgrade --no-cache \
+  && apk --no-cache add ca-certificates ledger tzdata \
+  && addgroup -g 1000 paisa \
+  && adduser -D -u 1000 -G paisa -h /home/paisa paisa
 COPY --from=go /usr/src/paisa/paisa /usr/bin
+USER paisa
+WORKDIR /home/paisa
 EXPOSE 7500
 CMD ["paisa", "serve"]

@@ -101,6 +101,19 @@ docker run --rm -p 127.0.0.1:7500:7500 \
   pratapkute/paisa:latest paisa serve --host 0.0.0.0
 ```
 
+!!! note "The image runs as a non-root user"
+
+    From 0.9.5 the container runs as the `paisa` user (UID/GID `1000`). The
+    mounted data directory must be writable by that user. If an older image
+    created your files as root, change their owner once:
+
+    ```bash
+    sudo chown -R 1000:1000 "$HOME/Documents/paisa"
+    ```
+
+    If your host user has a different UID, run the container as yourself with
+    `--user "$(id -u):$(id -g)"`.
+
 !!! warning "Back up before upgrading"
 
     Paisa upgrades its SQLite database when needed. Back up the mounted data
