@@ -1,5 +1,26 @@
 # CHANGELOG
 
+### 0.9.5 (2026-11-28) - [@Pratap-kute](https://github.com/Pratap-kute)
+
+#### Security
+- Adding or renaming a user without a password is now rejected. Before, such accounts were silently saved with an empty password ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+- Gin trusted proxies are disabled, so clients can no longer spoof `X-Forwarded-For` to get around the IP-based login rate limit ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+
+#### Bug fixes and reliability
+- Unexpected beancount stderr (for example a Python traceback or blank lines) no longer crashes the error parser ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+- Yahoo `null` close prices on market holidays and trading halts are skipped instead of being recorded as 0. Negative prices are kept ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+- An unknown price provider on one commodity records an error for that commodity instead of stopping the whole sync ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+- Price provider cache clearing and autocomplete return 400 Bad Request for an unknown provider instead of crashing ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+- The allocation target no longer divides by zero when a total balance is zero ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+- Sync always clears the query cache, even when a later step such as fetching prices fails ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+- Ledger virtual postings (`[Account]`, `(Account)`) are skipped, so they no longer show up as fake accounts in lists and editor autocomplete ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+
+#### Performance
+- Verified credentials are cached for 5 minutes (up to 256 entries), so the Argon2 password check no longer runs on every request. The entry is dropped as soon as the password changes ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+
+#### UI
+- The expense category breakdown tooltip shows postings again: the 8 largest, with date, payee and amount, plus a "+N more" row. It is no longer clipped by the chart, and the longest bar's value label fits ([#31](https://github.com/Pratap-kute/paisa/pull/31)).
+
 ### 0.9.4 (2026-11-08) - [@Pratap-kute](https://github.com/Pratap-kute)
 
 #### Accounting and calculation fixes
